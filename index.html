@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipa na M-Pesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob shape-1"></div>
+        <div class="blob shape-2"></div>
+        <div class="blob shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Dashboard / Payment View -->
+        <section id="payment-view" class="card active">
+            <header class="card-header">
+                <div class="logo-container">
+                    <!-- Simple SVG icon for M-Pesa or Payment -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="20" height="16" rx="3" fill="url(#paint0_linear)"/>
+                        <path d="M22 9H2V11H22V9Z" fill="white" fill-opacity="0.2"/>
+                        <circle cx="17" cy="15" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#22C55E"/>
+                                <stop offset="1" stop-color="#16A34A"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>Lipa na M-Pesa</h1>
+                <p>Instant STK Push Checkout</p>
+            </header>
+
+            <form id="payment-form" class="payment-form">
+                <div class="input-group">
+                    <label for="phone-number">M-Pesa Number</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">KE</span>
+                        <input 
+                            type="tel" 
+                            id="phone-number" 
+                            placeholder="07XX XXX XXX" 
+                            pattern="^(?:254|\+254|0)?((?:7|1)(?:(?:[0-9][0-9])|[0-9][0-9])[0-9]{6})$" 
+                            required 
+                        />
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">Amount (KES)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">KSh</span>
+                        <input 
+                            type="number" 
+                            id="amount" 
+                            placeholder="0.00" 
+                            min="1" 
+                            step="1" 
+                            required 
+                        />
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" id="pay-button" class="btn btn-primary">
+                        <span class="btn-text">Initiate Payment</span>
+                        <span class="spinner loader"></span>
+                    </button>
+                    <button type="button" id="history-button" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        Transaction History
+                    </button>
+                </div>
+            </form>
+
+            <div id="status-message" class="status-message hidden">
+                <div class="status-icon"></div>
+                <p class="status-text"></p>
+            </div>
+        </section>
+
+        <!-- History View -->
+        <section id="history-view" class="card hidden">
+            <header class="card-header history-header">
+                <button type="button" id="back-button" class="icon-button" aria-label="Go back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <h2>Recent Transactions</h2>
+            </header>
+            
+            <div class="transactions-list" id="transactions-container">
+                <!-- Transactions will be populated dynamically by JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
