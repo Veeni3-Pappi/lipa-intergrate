@@ -1,3 +1,4 @@
+
 // Mock Transaction History Database
 let transactions = [
     { id: "QWE7890RTY", amount: 1500, date: new Date(Date.now() - 3600000 * 2).toISOString(), status: "success" },
