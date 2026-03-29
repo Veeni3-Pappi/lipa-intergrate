@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Secure M-Pesa STK Push payment portal">
     <title>Lipa na M-Pesa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +40,7 @@
 
             </header>
 
-            <form id="payment-form" class="payment-form">
+            <form id="payment-form" class="payment-form" autocomplete="off">
                 <img src="Lipanampesa2.png" alt="Lipa na M-Pesa" class="title-logo" />
                 <div class="input-group">
                     <label for="phone-number">M-Pesa Number</label>
@@ -48,6 +51,8 @@
                             id="phone-number" 
                             placeholder="07XX XXX XXX" 
                             pattern="^(?:254|\+254|0)?((?:7|1)(?:(?:[0-9][0-9])|[0-9][0-9])[0-9]{6})$" 
+                            maxlength="15"
+                            autocomplete="off"
                             required 
                         />
                     </div>
@@ -62,7 +67,9 @@
                             id="amount" 
                             placeholder="0.00" 
                             min="1" 
+                            max="150000"
                             step="1" 
+                            autocomplete="off"
                             required 
                         />
                     </div>
