@@ -120,8 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const amountNum = parseInt(amount, 10);
-    if (isNaN(amountNum) || amountNum < 1) {
-      return "Amount must be at least KES 1.";
+    if (isNaN(amountNum) || amountNum < 10) {
+      return "Amount must be at least KES 10.";
     }
     if (amountNum > 150000) {
       return "Amount cannot exceed KES 150,000.";

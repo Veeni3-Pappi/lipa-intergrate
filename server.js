@@ -83,7 +83,7 @@ app.use(express.static(join(__dirname, "."), { index: "index.html" }));
 
 // ─── Validation helpers ─────────────────────────────────────────
 const PHONE_REGEX = /^254[17]\d{8}$/;
-const MIN_AMOUNT = 1;
+const MIN_AMOUNT = 10;
 const MAX_AMOUNT = 150000;
 
 function normalizePhone(raw) {
